@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Solutions — Business Growth</title>
+  <meta name="description" content="Apex Solutions helps businesses scale with proven strategies, expert consulting, and measurable results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0a1628;
+      --blue:   #1a3a6b;
+      --accent: #2563eb;
+      --gold:   #f59e0b;
+      --light:  #f8fafc;
+      --gray:   #64748b;
+      --border: #e2e8f0;
+      --sans:   'Inter', sans-serif;
+      --serif:  'Playfair Display', Georgia, serif;
+      --ease:   cubic-bezier(0.16,1,0.3,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--navy); background: #fff; overflow-x: hidden; }
+
+    #progress { position: fixed; top:0; left:0; height:3px; background: var(--accent); width:0; z-index:999; }
+
+    /* NAV */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      transition: background .3s, box-shadow .3s, padding .3s;
+    }
+    nav.scrolled { background: rgba(10,22,40,0.97); backdrop-filter: blur(12px); padding: .9rem 5%; box-shadow: 0 2px 20px rgba(0,0,0,.3); }
+    .nav-logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .nav-logo-icon { width:36px; height:36px; background: var(--accent); display:flex; align-items:center; justify-content:center; border-radius:6px; font-size:1.1rem; }
+    .nav-logo-text { font-size:1.1rem; font-weight:700; color:#fff; }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { color:rgba(255,255,255,.8); text-decoration:none; font-size:.88rem; font-weight:500; transition:color .2s; }
+    .nav-links a:hover { color:#fff; }
+    .nav-cta { background: var(--accent); color:#fff; padding:.65rem 1.5rem; border-radius:6px; font-size:.85rem; font-weight:600; text-decoration:none; transition:background .2s; }
+    .nav-cta:hover { background:#1d4ed8; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:24px; height:2px; background:#fff; border-radius:2px; }
+    .mobile-menu { display:none; position:fixed; inset:0; background:var(--navy); z-index:99; flex-direction:column; align-items:center; justify-content:center; gap:2.5rem; }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { color:#fff; font-size:1.4rem; font-weight:600; text-decoration:none; }
+
+    /* LAYOUT */
+    .container { max-width:1160px; margin:0 auto; padding:0 5%; }
+    .section-pad { padding:6rem 0; }
+    .eyebrow { font-size:.75rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:.8rem; }
+    .section-title { font-family:var(--serif); font-size:clamp(2rem,4vw,3rem); font-weight:700; line-height:1.15; letter-spacing:-.02em; margin-bottom:1rem; }
+    .section-sub { font-size:1rem; color:var(--gray); max-width:560px; line-height:1.7; }
+
+    /* HERO */
+    .hero {
+      min-height:100vh; background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1e40af 100%);
+      display:flex; align-items:center; overflow:hidden; position:relative;
+    }
+    .hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 70% 50%, rgba(37,99,235,.25) 0%, transparent 60%); }
+    .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; position:relative; z-index:2; padding:8rem 0 5rem; }
+    .hero-badge { display:inline-flex; align-items:center; gap:.5rem; background:rgba(37,99,235,.2); border:1px solid rgba(37,99,235,.4); color:var(--gold); padding:.4rem 1rem; border-radius:100px; font-size:.78rem; font-weight:600; margin-bottom:1.5rem; }
+    .hero-title { font-family:var(--serif); font-size:clamp(2.8rem,5vw,4.2rem); font-weight:700; color:#fff; line-height:1.1; letter-spacing:-.03em; margin-bottom:1.5rem; }
+    .hero-title span { color:var(--gold); }
+    .hero-sub { color:rgba(255,255,255,.7); font-size:1.05rem; line-height:1.75; margin-bottom:2.5rem; max-width:480px; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:.85rem 2rem; border-radius:8px; font-size:.9rem; font-weight:600; text-decoration:none; transition:all .2s; cursor:pointer; border:none; font-family:var(--sans); }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#1d4ed8; transform:translateY(-2px); box-shadow:0 8px 25px rgba(37,99,235,.4); }
+    .btn-outline { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.3); }
+    .btn-outline:hover { border-color:#fff; }
+    .btn-gold { background:var(--gold); color:var(--navy); }
+    .btn-gold:hover { background:#d97706; transform:translateY(-2px); }
+    .hero-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; padding-top:2.5rem; border-top:1px solid rgba(255,255,255,.1); }
+    .hero-stat-num { font-size:2rem; font-weight:700; color:#fff; }
+    .hero-stat-num span { color:var(--gold); }
+    .hero-stat-label { font-size:.78rem; color:rgba(255,255,255,.5); margin-top:.2rem; }
+    .hero-card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(12px); border-radius:16px; padding:2rem; color:#fff; }
+    .hero-card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; }
+    .hero-card-title { font-weight:600; font-size:.95rem; }
+    .hero-card-badge { background:rgba(34,197,94,.15); color:#4ade80; font-size:.72rem; font-weight:600; padding:.25rem .7rem; border-radius:100px; }
+    .hero-chart { display:flex; align-items:flex-end; gap:.5rem; height:80px; margin-bottom:1.5rem; }
+    .hero-bar { flex:1; border-radius:4px 4px 0 0; background:rgba(37,99,235,.3); }
+    .hero-bar.hi { background:var(--accent); }
+    .hero-bar.gd { background:var(--gold); }
+    .hero-metric { display:flex; justify-content:space-between; padding:.7rem 0; border-top:1px solid rgba(255,255,255,.08); font-size:.82rem; }
+    .hero-metric-label { color:rgba(255,255,255,.6); }
+    .hero-metric-val { font-weight:600; }
+    .hero-metric-val.up { color:#4ade80; }
+    .hero-float { position:absolute; bottom:-1.5rem; right:-1.5rem; background:#fff; border-radius:12px; padding:1rem 1.4rem; box-shadow:0 20px 50px rgba(0,0,0,.3); display:flex; align-items:center; gap:.8rem; }
+    .hero-visual { position:relative; }
+
+    /* TRUST BAR */
+    .trust-bar { background:var(--light); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:1.8rem 0; }
+    .trust-inner { display:flex; align-items:center; gap:3rem; flex-wrap:wrap; justify-content:center; }
+    .trust-label { font-size:.75rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--gray); }
+    .trust-logo { font-size:.9rem; font-weight:700; color:#94a3b8; }
+
+    /* SERVICES */
+    .services-intro { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:end; margin-bottom:4rem; }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .service-card { border:1px solid var(--border); border-radius:12px; padding:2rem; transition:all .3s var(--ease); position:relative; overflow:hidden; }
+    .service-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--accent),#7c3aed); opacity:0; transition:opacity .3s; z-index:0; }
+    .service-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.1); border-color:var(--accent); }
+    .service-card:hover::before { opacity:1; }
+    .service-card > * { position:relative; z-index:1; }
+    .service-icon-wrap { width:52px; height:52px; background:rgba(37,99,235,.08); border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem; font-size:1.5rem; transition:background .3s; }
+    .service-card:hover .service-icon-wrap { background:rgba(255,255,255,.15); }
+    .service-title { font-size:1.1rem; font-weight:700; margin-bottom:.6rem; color:var(--navy); transition:color .3s; }
+    .service-card:hover .service-title { color:#fff; }
+    .service-desc { font-size:.88rem; color:var(--gray); line-height:1.65; margin-bottom:1.2rem; transition:color .3s; }
+    .service-card:hover .service-desc { color:rgba(255,255,255,.8); }
+    .service-features { list-style:none; margin-bottom:1.2rem; }
+    .service-features li { font-size:.82rem; color:var(--gray); padding:.3rem 0; display:flex; align-items:center; gap:.5rem; transition:color .3s; }
+    .service-features li::before { content:'✓'; color:var(--accent); font-weight:700; font-size:.75rem; transition:color .3s; }
+    .service-card:hover .service-features li { color:rgba(255,255,255,.8); }
+    .service-card:hover .service-features li::before { color:var(--gold); }
+    .service-link { font-size:.82rem; font-weight:600; color:var(--accent); text-decoration:none; transition:color .3s; }
+    .service-card:hover .service-link { color:#fff; }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .about-img { width:100%; border-radius:16px; background:linear-gradient(135deg,#1a3a6b,#2563eb); aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; position:relative; }
+    .about-img-num { font-size:5rem; font-weight:700; color:rgba(255,255,255,.15); text-align:center; }
+    .about-img-text { font-size:1rem; font-weight:600; color:rgba(255,255,255,.6); text-align:center; margin-top:.5rem; }
+    .about-float { position:absolute; bottom:-2rem; left:-2rem; background:#fff; border-radius:12px; padding:1.2rem 1.5rem; box-shadow:0 10px 40px rgba(0,0,0,.12); display:flex; align-items:center; gap:.8rem; }
+    .about-float strong { display:block; font-size:.9rem; font-weight:700; color:var(--navy); }
+    .about-float span { font-size:.78rem; color:var(--gray); }
+    .about-list { list-style:none; margin-top:1.5rem; }
+    .about-list li { display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--border); }
+    .about-list li:last-child { border:none; }
+    .about-list-icon { width:40px; height:40px; background:rgba(37,99,235,.08); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .about-list-text strong { font-size:.92rem; font-weight:700; display:block; margin-bottom:.2rem; }
+    .about-list-text span { font-size:.82rem; color:var(--gray); line-height:1.5; }
+
+    /* GALLERY */
+    .gallery-filter { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+    .filter-btn { padding:.5rem 1.2rem; border-radius:100px; font-size:.82rem; font-weight:600; border:1px solid var(--border); background:transparent; color:var(--gray); cursor:pointer; transition:all .2s; font-family:var(--sans); }
+    .filter-btn.active, .filter-btn:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:220px; gap:1rem; }
+    .gallery-item { border-radius:12px; overflow:hidden; position:relative; cursor:pointer; transition:opacity .3s, transform .3s; }
+    .gallery-item.tall { grid-row:span 2; }
+    .gallery-item.wide { grid-column:span 2; }
+    .gallery-bg { position:absolute; inset:0; transition:transform .5s var(--ease); }
+    .gallery-item:hover .gallery-bg { transform:scale(1.06); }
+    .g1 { background:linear-gradient(135deg,#1e3a5f,#2563eb); }
+    .g2 { background:linear-gradient(135deg,#064e3b,#059669); }
+    .g3 { background:linear-gradient(135deg,#4c1d95,#7c3aed); }
+    .g4 { background:linear-gradient(135deg,#7c2d12,#ea580c); }
+    .g5 { background:linear-gradient(135deg,#1e1b4b,#4338ca); }
+    .g6 { background:linear-gradient(135deg,#0f172a,#334155); }
+    .gallery-overlay { position:absolute; inset:0; background:rgba(0,0,0,0); display:flex; flex-direction:column; justify-content:flex-end; padding:1.5rem; transition:background .3s; }
+    .gallery-item:hover .gallery-overlay { background:rgba(0,0,0,.5); }
+    .gallery-label { color:#fff; font-weight:700; font-size:.95rem; transform:translateY(8px); opacity:0; transition:all .3s; }
+    .gallery-cat { color:rgba(255,255,255,.7); font-size:.75rem; margin-top:.2rem; transform:translateY(8px); opacity:0; transition:all .3s .05s; }
+    .gallery-item:hover .gallery-label, .gallery-item:hover .gallery-cat { opacity:1; transform:none; }
+
+    /* LIGHTBOX */
+    #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.9); z-index:900; display:none; align-items:center; justify-content:center; }
+    #lightbox.open { display:flex; }
+    .lightbox-inner { background:#1e293b; border-radius:16px; padding:2rem; max-width:600px; width:90%; color:#fff; text-align:center; position:relative; }
+    .lightbox-close { position:fixed; top:2rem; right:2rem; background:transparent; border:none; color:#fff; font-size:1.5rem; cursor:pointer; }
+
+    /* TESTIMONIALS */
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3.5rem; }
+    .testi-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:1.8rem; transition:border-color .3s, transform .3s; }
+    .testi-card:hover { border-color:var(--accent); transform:translateY(-4px); }
+    .testi-stars { color:var(--gold); font-size:.85rem; margin-bottom:1rem; }
+    .testi-quote { font-size:.92rem; color:rgba(255,255,255,.8); line-height:1.7; margin-bottom:1.5rem; font-style:italic; }
+    .testi-author { display:flex; align-items:center; gap:.8rem; }
+    .testi-avatar { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem; color:#fff; flex-shrink:0; }
+    .testi-name { font-size:.85rem; font-weight:700; color:#fff; }
+    .testi-role { font-size:.75rem; color:rgba(255,255,255,.45); }
+
+    /* LEAD GEN */
+    .leads-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .leads-perk { display:flex; gap:1rem; margin-bottom:1.5rem; }
+    .leads-perk-icon { width:44px; height:44px; background:rgba(37,99,235,.1); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .leads-perk-title { font-weight:700; font-size:.95rem; margin-bottom:.2rem; }
+    .leads-perk-desc { font-size:.85rem; color:var(--gray); line-height:1.5; }
+    .lead-form { background:#fff; border-radius:16px; padding:2.5rem; box-shadow:0 4px 30px rgba(0,0,0,.08); border:1px solid var(--border); }
+    .lead-form h3 { font-family:var(--serif); font-size:1.5rem; font-weight:700; margin-bottom:.5rem; }
+    .lead-form > p { font-size:.88rem; color:var(--gray); margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-group { margin-bottom:1.2rem; }
+    .form-group label { display:block; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); margin-bottom:.5rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width:100%; border:1px solid var(--border); border-radius:8px;
+      padding:.75rem 1rem; font-size:.9rem; font-family:var(--sans);
+      color:var(--navy); background:#fff; outline:none; transition:border-color .2s, box-shadow .2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(37,99,235,.1); }
+    .form-group textarea { resize:none; min-height:100px; }
+    .form-check { display:flex; align-items:flex-start; gap:.7rem; margin-bottom:1.5rem; font-size:.82rem; color:var(--gray); }
+    .form-check input[type=checkbox] { width:auto; margin-top:3px; flex-shrink:0; }
+    #lead-msg { margin-top:1rem; font-size:.82rem; font-weight:600; opacity:0; transition:opacity .4s; }
+
+    /* MAP */
+    .map-grid { display:grid; grid-template-columns:1fr 2fr; gap:3rem; align-items:start; }
+    .map-detail-item { display:flex; gap:1rem; padding:1.2rem 0; border-bottom:1px solid var(--border); }
+    .map-detail-item:last-of-type { border:none; }
+    .map-detail-icon { width:40px; height:40px; background:rgba(37,99,235,.08); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .map-detail-label { font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); margin-bottom:.3rem; }
+    .map-detail-val { font-size:.92rem; font-weight:600; color:var(--navy); }
+    .map-detail-sub { font-size:.8rem; color:var(--gray); }
+    .map-frame { border-radius:16px; overflow:hidden; border:1px solid var(--border); height:420px; }
+    .map-frame iframe { width:100%; height:100%; border:none; }
+
+    /* CTA BAND */
+    .cta-band { background:linear-gradient(135deg,var(--navy),var(--blue)); padding:5rem 0; text-align:center; }
+    .cta-band h2 { font-family:var(--serif); font-size:clamp(2rem,4vw,3rem); font-weight:700; color:#fff; margin-bottom:1rem; }
+    .cta-band p { color:rgba(255,255,255,.65); margin-bottom:2.5rem; }
+    .cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+    /* FOOTER */
+    footer { background:#060d1a; color:#fff; }
+    .footer-top { max-width:1160px; margin:0 auto; padding:4rem 5% 3rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; }
+    .footer-brand p { font-size:.85rem; color:rgba(255,255,255,.4); line-height:1.7; margin-top:.8rem; max-width:260px; }
+    .footer-col h4 { font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:1.2rem; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:.6rem; }
+    .footer-col ul li a { font-size:.88rem; color:rgba(255,255,255,.55); text-decoration:none; transition:color .2s; }
+    .footer-col ul li a:hover { color:#fff; }
+    .footer-bottom { max-width:1160px; margin:0 auto; padding:1.5rem 5%; border-top:1px solid rgba(255,255,255,.06); display:flex; align-items:center; justify-content:space-between; }
+    .footer-copy { font-size:.78rem; color:rgba(255,255,255,.3); }
+    .footer-legal { display:flex; gap:1.5rem; }
+    .footer-legal a { font-size:.78rem; color:rgba(255,255,255,.3); text-decoration:none; transition:color .2s; }
+    .footer-legal a:hover { color:rgba(255,255,255,.7); }
+
+    /* BACK TO TOP */
+    #back-top { position:fixed; bottom:2rem; right:2rem; z-index:400; width:46px; height:46px; background:var(--accent); border:none; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s; box-shadow:0 4px 20px rgba(37,99,235,.4); }
+    #back-top.show { opacity:1; pointer-events:all; }
+    #back-top svg { width:18px; height:18px; stroke:#fff; fill:none; stroke-width:2.5; }
+
+    /* REVEAL */
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity .85s var(--ease), transform .85s var(--ease); }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px) {
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .testi-grid { grid-template-columns:1fr 1fr; }
+      .footer-top { grid-template-columns:1fr 1fr; }
+      .gallery-grid { grid-template-columns:1fr 1fr; }
+      .gallery-item.wide { grid-column:span 1; }
+    }
+    @media(max-width:768px) {
+      .nav-links, .nav-cta { display:none; }
+      .hamburger { display:flex; }
+      .hero-grid { grid-template-columns:1fr; padding:8rem 0 4rem; }
+      .hero-visual { display:none; }
+      .services-intro, .about-grid, .leads-grid, .map-grid { grid-template-columns:1fr; gap:2rem; }
+      .services-grid, .testi-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr; }
+      .gallery-item.tall { grid-row:auto; }
+      .footer-top { grid-template-columns:1fr; gap:2rem; }
+      .footer-bottom { flex-direction:column; gap:1rem; text-align:center; }
+      .form-row { grid-template-columns:1fr; }
+      .section-pad { padding:4rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress"></div>
+
+  <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+    <a href="#leads" onclick="closeMobile()">Get Started</a>
+    <a href="#location" onclick="closeMobile()">Location</a>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">&#10005;</button>
+    <div class="lightbox-inner">
+      <div id="lb-img" style="height:260px;border-radius:12px;margin-bottom:1.5rem;"></div>
+      <h3 id="lb-title" style="font-family:var(--serif);font-size:1.4rem;margin-bottom:.5rem;"></h3>
+      <p id="lb-cat" style="color:rgba(255,255,255,.5);font-size:.85rem;"></p>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon">&#9889;</div>
+      <span class="nav-logo-text">Apex Solutions</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+    <a href="#leads" class="nav-cta">Free Quote</a>
+    <div class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">&#9889; Trusted by 500+ Businesses</div>
+          <h1 class="hero-title">Grow Your Business <span>Faster</span> Than Ever</h1>
+          <p class="hero-sub">Apex Solutions delivers proven strategies, expert consulting, and measurable results that help businesses scale revenue, streamline operations, and dominate their market.</p>
+          <div class="hero-btns">
+            <a href="#leads" class="btn btn-primary">Get a Free Consultation</a>
+            <a href="#services" class="btn btn-outline">Explore Services</a>
+          </div>
+          <div class="hero-stats">
+            <div><div class="hero-stat-num">500<span>+</span></div><div class="hero-stat-label">Clients Served</div></div>
+            <div><div class="hero-stat-num">$42<span>M</span></div><div class="hero-stat-label">Revenue Generated</div></div>
+            <div><div class="hero-stat-num">98<span>%</span></div><div class="hero-stat-label">Satisfaction Rate</div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="hero-card-title">Revenue Growth</span>
+              <span class="hero-card-badge">&#8593; 127% YoY</span>
+            </div>
+            <div class="hero-chart">
+              <div class="hero-bar" style="height:35%"></div>
+              <div class="hero-bar" style="height:50%"></div>
+              <div class="hero-bar hi" style="height:65%"></div>
+              <div class="hero-bar" style="height:45%"></div>
+              <div class="hero-bar hi" style="height:80%"></div>
+              <div class="hero-bar gd" style="height:100%"></div>
+            </div>
+            <div class="hero-metric"><span class="hero-metric-label">New Clients</span><span class="hero-metric-val up">&#8593; +84 this month</span></div>
+            <div class="hero-metric"><span class="hero-metric-label">Conversion Rate</span><span class="hero-metric-val up">&#8593; 34.2%</span></div>
+            <div class="hero-metric"><span class="hero-metric-label">Avg. Deal Size</span><span class="hero-metric-val">$12,400</span></div>
+          </div>
+          <div class="hero-float">
+            <span style="font-size:1.5rem;">&#127919;</span>
+            <div>
+              <div style="font-size:.82rem;font-weight:700;color:var(--navy);">Goal Achieved!</div>
+              <div style="font-size:.72rem;color:var(--gray);">Q3 target hit 3 weeks early</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-inner">
+        <span class="trust-label">Trusted by</span>
+        <span class="trust-logo">NovaCorp</span>
+        <span class="trust-logo">BrightScale</span>
+        <span class="trust-logo">UrbanVest</span>
+        <span class="trust-logo">MeridianCo</span>
+        <span class="trust-logo">PinnacleFX</span>
+        <span class="trust-logo">GridLogic</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-pad">
+    <div class="container">
+      <div class="services-intro">
+        <div>
+          <p class="eyebrow reveal">What We Offer</p>
+          <h2 class="section-title reveal">Services Built for <em>Real Growth</em></h2>
+        </div>
+        <div>
+          <p class="section-sub reveal">From lead generation to full-scale digital transformation — every service is designed to produce measurable ROI.</p>
+          <a href="#leads" class="btn btn-primary reveal" style="margin-top:1.5rem;display:inline-block;">Start Growing Today</a>
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon-wrap">&#128200;</div>
+          <h3 class="service-title">Revenue Growth Strategy</h3>
+          <p class="service-desc">Data-driven roadmaps that identify your highest-value growth levers and build systematic revenue engines.</p>
+          <ul class="service-features">
+            <li>Market opportunity analysis</li>
+            <li>Sales funnel optimization</li>
+            <li>Pricing strategy &amp; positioning</li>
+          </ul>
+          <a href="#leads" class="service-link">Learn more &#8594;</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.1s">
+          <div class="service-icon-wrap">&#127919;</div>
+          <h3 class="service-title">Lead Generation</h3>
+          <p class="service-desc">Multi-channel campaigns that fill your pipeline with qualified, high-intent prospects ready to buy.</p>
+          <ul class="service-features">
+            <li>Paid ads management</li>
+            <li>SEO &amp; content marketing</li>
+            <li>Email nurture sequences</li>
+          </ul>
+          <a href="#leads" class="service-link">Learn more &#8594;</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.2s">
+          <div class="service-icon-wrap">&#127760;</div>
+          <h3 class="service-title">Web Design &amp; Dev</h3>
+          <p class="service-desc">High-converting websites and landing pages built to turn visitors into customers around the clock.</p>
+          <ul class="service-features">
+            <li>Custom design &amp; development</li>
+            <li>Landing page optimization</li>
+            <li>A/B testing &amp; CRO</li>
+          </ul>
+          <a href="#leads" class="service-link">Learn more &#8594;</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.3s">
+          <div class="service-icon-wrap">&#9881;</div>
+          <h3 class="service-title">Operations &amp; Automation</h3>
+          <p class="service-desc">Streamline workflows, eliminate bottlenecks, and automate repetitive tasks so your team focuses on what matters.</p>
+          <ul class="service-features">
+            <li>CRM implementation</li>
+            <li>Process documentation</li>
+            <li>Tool &amp; software integration</li>
+          </ul>
+          <a href="#leads" class="service-link">Learn more &#8594;</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.4s">
+          <div class="service-icon-wrap">&#128202;</div>
+          <h3 class="service-title">Analytics &amp; Reporting</h3>
+          <p class="service-desc">Real-time dashboards and monthly performance reports so you always know exactly what's working.</p>
+          <ul class="service-features">
+            <li>KPI tracking &amp; dashboards</li>
+            <li>Monthly growth reports</li>
+            <li>Competitor benchmarking</li>
+          </ul>
+          <a href="#leads" class="service-link">Learn more &#8594;</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.5s">
+          <div class="service-icon-wrap">&#129309;</div>
+          <h3 class="service-title">1-on-1 Consulting</h3>
+          <p class="service-desc">Direct access to senior strategists who have scaled 100+ businesses across industries.</p>
+          <ul class="service-features">
+            <li>Weekly strategy sessions</li>
+            <li>On-demand expert support</li>
+            <li>Accountability &amp; coaching</li>
+          </ul>
+          <a href="#leads" class="service-link">Learn more &#8594;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-pad" style="background:var(--light)">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal" style="position:relative;">
+          <div class="about-img">
+            <div><div class="about-img-num">10+</div><div class="about-img-text">Years of Expertise</div></div>
+          </div>
+          <div class="about-float">
+            <span style="font-size:1.5rem;">&#127942;</span>
+            <div><strong>Award Winning</strong><span>Top Growth Agency 2024</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow reveal">Why Choose Us</p>
+          <h2 class="section-title reveal">We Don't Just Consult — <em>We Deliver</em></h2>
+          <p class="section-sub reveal">Most agencies give you a strategy deck and disappear. We stay in the trenches with you until the results are real, measurable, and repeatable.</p>
+          <ul class="about-list">
+            <li class="reveal">
+              <div class="about-list-icon">&#128300;</div>
+              <div class="about-list-text"><strong>Data-First Approach</strong><span>Every recommendation is backed by research, analytics, and real market data — never guesswork.</span></div>
+            </li>
+            <li class="reveal" style="transition-delay:.1s">
+              <div class="about-list-icon">&#9889;</div>
+              <div class="about-list-text"><strong>Fast Implementation</strong><span>We move quickly. Most clients see measurable results within the first 30–60 days of engagement.</span></div>
+            </li>
+            <li class="reveal" style="transition-delay:.2s">
+              <div class="about-list-icon">&#128222;</div>
+              <div class="about-list-text"><strong>Dedicated Support</strong><span>You get a named account manager and direct line of communication — no ticket queues or call centers.</span></div>
+            </li>
+            <li class="reveal" style="transition-delay:.3s">
+              <div class="about-list-icon">&#127919;</div>
+              <div class="about-list-text"><strong>Results Guaranteed</strong><span>If we don't hit agreed milestones in 90 days, you get a full refund. No questions asked.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section-pad">
+    <div class="container">
+      <p class="eyebrow reveal">Our Work</p>
+      <h2 class="section-title reveal">Results We're <em>Proud Of</em></h2>
+      <p class="section-sub reveal" style="margin-bottom:2.5rem;">A snapshot of campaigns, projects, and partnerships that delivered exceptional outcomes.</p>
+      <div class="gallery-filter reveal">
+        <button class="filter-btn active" onclick="filterGallery('all',this)">All</button>
+        <button class="filter-btn" onclick="filterGallery('strategy',this)">Strategy</button>
+        <button class="filter-btn" onclick="filterGallery('digital',this)">Digital</button>
+        <button class="filter-btn" onclick="filterGallery('branding',this)">Branding</button>
+        <button class="filter-btn" onclick="filterGallery('campaigns',this)">Campaigns</button>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item tall reveal" data-cat="strategy" onclick="openLightbox('NovaCorp Rebrand','Strategy · Brand Overhaul','g1')">
+          <div class="gallery-bg g1"></div>
+          <div class="gallery-overlay"><div class="gallery-label">NovaCorp Rebrand</div><div class="gallery-cat">Strategy · 2024</div></div>
+        </div>
+        <div class="gallery-item reveal" data-cat="digital" onclick="openLightbox('BrightScale Campaign','Digital · Lead Gen','g2')">
+          <div class="gallery-bg g2"></div>
+          <div class="gallery-overlay"><div class="gallery-label">BrightScale Campaign</div><div class="gallery-cat">Digital · 2024</div></div>
+        </div>
+        <div class="gallery-item reveal" data-cat="branding" onclick="openLightbox('UrbanVest Identity','Branding · Visual System','g3')">
+          <div class="gallery-bg g3"></div>
+          <div class="gallery-overlay"><div class="gallery-label">UrbanVest Identity</div><div class="gallery-cat">Branding · 2024</div></div>
+        </div>
+        <div class="gallery-item wide reveal" data-cat="campaigns" onclick="openLightbox('MeridianCo Launch','Campaigns · Product Launch','g4')">
+          <div class="gallery-bg g4"></div>
+          <div class="gallery-overlay"><div class="gallery-label">MeridianCo Product Launch</div><div class="gallery-cat">Campaigns · 2023</div></div>
+        </div>
+        <div class="gallery-item reveal" data-cat="digital" onclick="openLightbox('PinnacleFX Web','Digital · Web Design','g5')">
+          <div class="gallery-bg g5"></div>
+          <div class="gallery-overlay"><div class="gallery-label">PinnacleFX Website</div><div class="gallery-cat">Digital · 2023</div></div>
+        </div>
+        <div class="gallery-item reveal" data-cat="strategy" onclick="openLightbox('GridLogic Growth','Strategy · Operations','g6')">
+          <div class="gallery-bg g6"></div>
+          <div class="gallery-overlay"><div class="gallery-label">GridLogic Growth Plan</div><div class="gallery-cat">Strategy · 2023</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section-pad" style="background:var(--navy)">
+    <div class="container">
+      <p class="eyebrow reveal" style="color:var(--gold)">Client Reviews</p>
+      <h2 class="section-title reveal" style="color:#fff">Don't Take Our Word <em style="color:var(--gold)">For It</em></h2>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"Apex helped us go from $800K to $2.1M in annual revenue in 14 months. Their lead gen system alone added 60+ new clients to our pipeline."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#2563eb">JK</div>
+            <div><div class="testi-name">James Kim</div><div class="testi-role">CEO, NovaCorp</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:.1s">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"The team is incredibly responsive and strategic. They redesigned our entire sales process and we hit our Q3 target 3 weeks early."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#059669">SR</div>
+            <div><div class="testi-name">Sarah Reeves</div><div class="testi-role">COO, BrightScale</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:.2s">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"Best investment we've made. Our website conversions doubled and organic traffic is up 340% since working with Apex. Absolutely transformative."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#7c3aed">ML</div>
+            <div><div class="testi-name">Marcus Lee</div><div class="testi-role">Founder, UrbanVest</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:.3s">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"We were skeptical at first, but the 90-day guarantee sealed it. They delivered ahead of schedule and the ROI was 6x what we invested."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#ea580c">DP</div>
+            <div><div class="testi-name">Diana Patel</div><div class="testi-role">Director, MeridianCo</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:.4s">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"Their analytics dashboard alone changed how we run the company. We finally have real-time visibility into what's driving growth and what isn't."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#0891b2">TW</div>
+            <div><div class="testi-name">Tom Walsh</div><div class="testi-role">CFO, PinnacleFX</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:.5s">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"Professionalism, speed, and results — Apex delivers on all three. Our operations are 40% more efficient and the team is happier than ever."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#be185d">AN</div>
+            <div><div class="testi-name">Amy Nguyen</div><div class="testi-role">VP Ops, GridLogic</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD GENERATION -->
+  <section id="leads" class="section-pad" style="background:var(--light)">
+    <div class="container">
+      <div class="leads-grid">
+        <div>
+          <p class="eyebrow reveal">Free Consultation</p>
+          <h2 class="section-title reveal">Ready to <em>Scale Up?</em></h2>
+          <p class="section-sub reveal">Tell us about your business and goals. We'll put together a custom growth plan — completely free, no strings attached.</p>
+          <div style="margin-top:2rem;">
+            <div class="leads-perk reveal">
+              <div class="leads-perk-icon">&#128640;</div>
+              <div><div class="leads-perk-title">Free Growth Audit</div><div class="leads-perk-desc">We analyse your marketing, sales, and ops to find your biggest untapped opportunities.</div></div>
+            </div>
+            <div class="leads-perk reveal" style="transition-delay:.1s">
+              <div class="leads-perk-icon">&#128203;</div>
+              <div><div class="leads-perk-title">Custom Strategy Plan</div><div class="leads-perk-desc">You receive a tailored 90-day roadmap with specific actions, timelines, and expected ROI.</div></div>
+            </div>
+            <div class="leads-perk reveal" style="transition-delay:.2s">
+              <div class="leads-perk-icon">&#128274;</div>
+              <div><div class="leads-perk-title">100% Confidential</div><div class="leads-perk-desc">All information you share is protected. We sign NDAs before any detailed discussions.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="lead-form reveal" style="transition-delay:.2s">
+          <h3>Get Your Free Quote</h3>
+          <p>Fill out the form and a senior consultant will reach out within 24 hours.</p>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="John" id="l-fname" /></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith" id="l-lname" /></div>
+          </div>
+          <div class="form-group"><label>Business Email</label><input type="email" placeholder="john@company.com" id="l-email" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000" /></div>
+            <div class="form-group"><label>Company Name</label><input type="text" placeholder="Acme Inc." /></div>
+          </div>
+          <div class="form-group">
+            <label>Annual Revenue</label>
+            <select>
+              <option value="">Select range…</option>
+              <option>Under $100K</option>
+              <option>$100K – $500K</option>
+              <option>$500K – $1M</option>
+              <option>$1M – $5M</option>
+              <option>$5M+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Primary Goal</label>
+            <select>
+              <option value="">Select goal…</option>
+              <option>Generate more leads</option>
+              <option>Increase revenue</option>
+              <option>Improve marketing ROI</option>
+              <option>Scale operations</option>
+              <option>Launch a new product</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Tell Us About Your Business</label><textarea placeholder="What are your biggest challenges? What does success look like in 12 months?"></textarea></div>
+          <div class="form-check">
+            <input type="checkbox" id="l-consent" />
+            <label for="l-consent">I agree to receive communications from Apex Solutions. I can unsubscribe at any time.</label>
+          </div>
+          <button class="btn btn-primary" style="width:100%;padding:1rem;font-size:.95rem;" onclick="handleLead(this)">
+            Get My Free Growth Plan &#8594;
+          </button>
+          <p id="lead-msg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION + MAP -->
+  <section id="location" class="section-pad">
+    <div class="container">
+      <p class="eyebrow reveal">Find Us</p>
+      <h2 class="section-title reveal">Visit Our <em>Office</em></h2>
+      <p class="section-sub reveal" style="margin-bottom:3rem;">We're based in the heart of Boston and serve clients across the US and globally.</p>
+      <div class="map-grid">
+        <div>
+          <div class="map-detail-item reveal">
+            <div class="map-detail-icon">&#128205;</div>
+            <div><div class="map-detail-label">Address</div><div class="map-detail-val">123 Boylston Street</div><div class="map-detail-sub">Boston, MA 02116</div></div>
+          </div>
+          <div class="map-detail-item reveal" style="transition-delay:.1s">
+            <div class="map-detail-icon">&#128336;</div>
+            <div><div class="map-detail-label">Office Hours</div><div class="map-detail-val">Mon – Fri: 9AM – 6PM</div><div class="map-detail-sub">Sat: 10AM – 2PM · Sun: Closed</div></div>
+          </div>
+          <div class="map-detail-item reveal" style="transition-delay:.2s">
+            <div class="map-detail-icon">&#128222;</div>
+            <div><div class="map-detail-label">Phone</div><div class="map-detail-val">+1 (617) 000-0000</div><div class="map-detail-sub">Call or text anytime</div></div>
+          </div>
+          <div class="map-detail-item reveal" style="transition-delay:.3s">
+            <div class="map-detail-icon">&#9993;</div>
+            <div><div class="map-detail-label">Email</div><div class="map-detail-val">hello@apexsolutions.com</div><div class="map-detail-sub">Reply within 24 hours</div></div>
+          </div>
+          <div class="map-detail-item reveal" style="transition-delay:.4s">
+            <div class="map-detail-icon">&#128647;</div>
+            <div><div class="map-detail-label">Transit</div><div class="map-detail-val">Copley T Station</div><div class="map-detail-sub">Green Line · 2 min walk</div></div>
+          </div>
+          <a href="https://maps.google.com/?q=Boylston+Street+Boston+MA" target="_blank" class="btn btn-primary reveal" style="margin-top:1.5rem;display:inline-block;transition-delay:.5s">Get Directions &#8594;</a>
+        </div>
+        <div class="map-frame reveal" style="transition-delay:.2s">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2948.842422657617!2d-71.07717468455898!3d42.34887597918574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e37a0cfb37e203%3A0x68d9e437abe5387f!2sBoylston%20St%2C%20Boston%2C%20MA!5e0!3m2!1sen!2sus!4v1234567890123" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div class="container">
+      <h2 class="reveal">Your Growth Starts <em>Today</em></h2>
+      <p class="reveal">Join 500+ businesses who chose Apex to scale smarter and faster.</p>
+      <div class="cta-btns">
+        <a href="#leads" class="btn btn-gold reveal">Get a Free Consultation</a>
+        <a href="tel:+16170000000" class="btn btn-outline reveal" style="transition-delay:.1s">Call Us Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="font-size:1.1rem;font-weight:700;">&#9889; Apex Solutions</div>
+        <p>Helping businesses scale revenue, streamline operations, and dominate their market since 2014.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Growth Strategy</a></li>
+          <li><a href="#services">Lead Generation</a></li>
+          <li><a href="#services">Web Design</a></li>
+          <li><a href="#services">Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@apexsolutions.com">hello@apexsolutions.com</a></li>
+          <li><a href="tel:+16170000000">+1 (617) 000-0000</a></li>
+          <li><a href="#location">Boston, MA</a></li>
+          <li><a href="#leads">Free Consultation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&#169; 2025 Apex Solutions. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Progress + nav + back-to-top
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('back-top').classList.toggle('show', window.scrollY > 500);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+    // Mobile menu
+    function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    // Gallery filter
+    const gradMap = { g1:'linear-gradient(135deg,#1e3a5f,#2563eb)', g2:'linear-gradient(135deg,#064e3b,#059669)', g3:'linear-gradient(135deg,#4c1d95,#7c3aed)', g4:'linear-gradient(135deg,#7c2d12,#ea580c)', g5:'linear-gradient(135deg,#1e1b4b,#4338ca)', g6:'linear-gradient(135deg,#0f172a,#334155)' };
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        const show = cat === 'all' || item.dataset.cat === cat;
+        item.style.opacity = show ? '1' : '.2';
+        item.style.transform = show ? 'scale(1)' : 'scale(.97)';
+        item.style.pointerEvents = show ? 'all' : 'none';
+      });
+    }
+
+    // Lightbox
+    function openLightbox(title, cat, grad) {
+      document.getElementById('lb-img').style.background = gradMap[grad];
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-cat').textContent = cat;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    document.getElementById('lightbox').addEventListener('click', e => { if (e.target === document.getElementById('lightbox')) closeLightbox(); });
+
+    // Lead form
+    function handleLead(btn) {
+      const fname = document.getElementById('l-fname').value.trim();
+      const email = document.getElementById('l-email').value.trim();
+      const consent = document.getElementById('l-consent').checked;
+      const msg = document.getElementById('lead-msg');
+      if (!fname || !email) { msg.style.opacity=1; msg.style.color='#dc2626'; msg.textContent='Please fill in your name and email.'; return; }
+      if (!consent) { msg.style.opacity=1; msg.style.color='#dc2626'; msg.textContent='Please agree to receive communications.'; return; }
+      btn.textContent = 'Submitting…'; btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = '✓ Request Received!';
+        btn.style.background = '#059669';
+        msg.style.opacity = 1; msg.style.color = '#059669';
+        msg.textContent = 'Thanks ' + fname + '! A consultant will reach out to ' + email + ' within 24 hours.';
+      }, 1400);
+    }
+  </script>
+</body>
+</html>
